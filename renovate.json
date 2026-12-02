@@ -2,5 +2,19 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "Mautic starts mysqld with --default-authentication-plugin, an option MySQL 8.4 removed; mysql 8.0 is the newest that accepts it.",
+      "matchFileNames": ["templates/mautic/**"],
+      "matchPackageNames": ["mysql"],
+      "enabled": false
+    },
+    {
+      "description": "UniFi's init-mongo.sh calls the legacy mongo shell, which mongo 6.0 and later images do not ship; mongo 5.0 is the newest that has it.",
+      "matchFileNames": ["templates/unifi/**"],
+      "matchPackageNames": ["mongo"],
+      "enabled": false
+    }
   ]
 }
