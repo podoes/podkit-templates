@@ -1,0 +1,36 @@
+services:
+  dokploy:
+    image: dokploy/dokploy:v0.31.7
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+      # the installer sets this for a release tag, so that updates follow the stable channel
+      - RELEASE_TAG=${RELEASE_TAG}
+    volumes:
+      - dokploy-config:/etc/dokploy
+    expose:
+      - 3000
+    depends_on:
+      dokploy-postgres:
+        condition: service_healthy
+
+  dokploy-postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=dokploy
+      - POSTGRES_DB=dokploy
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - dokploy-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "dokploy", "-d", "dokploy"]
+      interval: 5s
+      retries: 10
+      timeout: 2s
+
+volumes:
+  dokploy-config:
+  dokploy-postgres:
