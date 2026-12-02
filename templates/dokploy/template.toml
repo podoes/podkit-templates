@@ -1,6 +1,6 @@
 id = "dokploy"
 name = "Dokploy"
-description = "Dokploy, the self-hostable PaaS, running as an app on podkit. It starts and its dashboard works, but it cannot deploy anything here: Dokploy drives Docker Swarm through the host's container engine socket, which podkit never gives an app. A podkit inside a podkit, for curiosity."
+description = "Dokploy, the self-hostable PaaS, running as an app on podkit. It starts and its dashboard works, but it cannot deploy anything here: Dokploy drives Docker Swarm through the host's container engine socket, which podkit never gives an app. A podkit inside a podkit, for curiosity. Open it and register the admin straight away: the first person to reach its register page becomes the owner."
 category = "development"
 tags = ["paas", "deployment", "self-hosting", "devops"]
 version = "v0.31.7"
