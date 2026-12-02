@@ -23,6 +23,7 @@ upstream = "Dokploy/templates@6313a2e blueprints/poste.io"
 main_domain = "${domain}"
 
 [config.env]
+DOMAIN = "${main_domain}"
 TZ = "UTC"
 
 [[config.domains]]

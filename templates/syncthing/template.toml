@@ -18,6 +18,9 @@ upstream = "Dokploy/templates@6313a2e blueprints/syncthing"
 main_domain = "${domain}"
 timezone = "America/Sao_Paulo"
 
+[config.env]
+TZ = "${timezone}"
+
 [[config.domains]]
 serviceName = "syncthing"
 port = 8384

@@ -6,7 +6,7 @@ services:
       - 3000
     environment:
       - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
-      - NEXTAUTH_URL=http://${DOMAIN}
+      - NEXTAUTH_URL=${NEXTAUTH_URL}
       - DELUGE_URL=${DELUGE_URL}
       - DELUGE_PASSWORD=${DELUGE_PASSWORD}
       - BARRAGE_PASSWORD=${BARRAGE_PASSWORD} 

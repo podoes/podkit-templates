@@ -19,6 +19,9 @@ upstream = "Dokploy/templates@6313a2e blueprints/tianji"
 jwt_secret = "${password:32}"
 main_domain = "${domain}"
 
+[config.env]
+JWT_SECRET = "${jwt_secret}"
+
 [[config.domains]]
 serviceName = "tianji"
 port = 12345

@@ -8,7 +8,7 @@ services:
       - VIRTUAL_HOST
       - VIRTUAL_PORT
       - DB_TYPE
-      - DB_CONFIG=postgres://${POSTGRES_USER}:${POSTGRES_password}@postgres:5432/${postgres_db}?sslmode=disable
+      - DB_CONFIG=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
 
   postgres:
     image: postgres:17

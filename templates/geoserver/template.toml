@@ -13,14 +13,19 @@ website = "https://geoserver.org/"
 docs = "https://docs.geoserver.org/"
 source = "https://github.com/geoserver/geoserver"
 upstream = "Dokploy/templates@6313a2e blueprints/geoserver"
+reveal = ["geoserver_admin_password"]
 
 [variables]
-GEOSERVER_ADMIN_PASSWORD = "geoserver_secure"
+geoserver_admin_password = "${password:24}"
+postgres_password = "${password:24}"
+
+[config.env]
+GEOSERVER_ADMIN_PASSWORD = "${geoserver_admin_password}"
 GEOSERVER_ADMIN_USER = "admin"
 INITIAL_MEMORY = "2G"
 MAXIMUM_MEMORY = "4G"
 POSTGRES_DB = "gis"
-POSTGRES_PASSWORD = "postgres_secure"
+POSTGRES_PASSWORD = "${postgres_password}"
 POSTGRES_USER = "postgres"
 
 [[config.domains]]
