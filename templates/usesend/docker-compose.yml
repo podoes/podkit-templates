@@ -30,7 +30,7 @@ services:
     command: ["redis-server", "--maxmemory-policy", "noeviction"]
 
   usesend-storage-prod:
-    image: minio/minio:latest
+    image: cgr.dev/chainguard/minio:latest
 
     expose:
       - 9002
