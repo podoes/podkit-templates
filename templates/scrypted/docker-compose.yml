@@ -3,7 +3,7 @@ services:
     image: ghcr.io/koush/scrypted:latest
     environment:
       - SCRYPTED_WEBHOOK_UPDATE_AUTHORIZATION=${SCRYPTED_WEBHOOK_UPDATE_AUTHORIZATION}
-      - SCRYPTED_WEBHOOK_UPDATE=http://${main_domain}:10444/v1/update
+      - SCRYPTED_WEBHOOK_UPDATE=${SCRYPTED_WEBHOOK_UPDATE}
     volumes:
       - ../files/scrypted-volume:/server/volume
       # Optional NVR volume, uncomment if needed

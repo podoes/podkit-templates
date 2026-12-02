@@ -13,7 +13,7 @@ services:
       - 8555        # WebRTC
 
     environment:
-      - TZ=${TZ}
+      - TZ=${TZ:-UTC}
 
     volumes:
       - go2rtc-config:/config

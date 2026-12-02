@@ -13,9 +13,14 @@ website = "https://www.lukedunsmore.com/mediafetch"
 docs = "https://docs.lukedunsmore.com/docs/self-hosted/mediafetch/"
 source = "https://github.com/lukedunsmoto/mediafetch"
 upstream = "Dokploy/templates@6313a2e blueprints/mediafetch"
+reveal = ["basic_auth_pass"]
 
 [variables]
-BASIC_AUTH_PASS = "changeme"
+basic_auth_pass = "${password:20}"
+main_domain = "${domain}"
+
+[config.env]
+BASIC_AUTH_PASS = "${basic_auth_pass}"
 BASIC_AUTH_USER = "admin"
 JOB_TIMEOUT_MS = "600000"
 MAX_CONCURRENT_JOBS = "2"
@@ -23,7 +28,6 @@ OUTPUT_DIR = "/data/downloads"
 PORT = "3002"
 PUBLIC_BASE_URL = "https://${main_domain}"
 VERSION_CHECK_TTL_MS = "21600000"
-main_domain = "${domain}"
 
 [[config.domains]]
 serviceName = "mediafetch"
