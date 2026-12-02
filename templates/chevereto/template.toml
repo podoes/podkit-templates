@@ -26,5 +26,5 @@ DOMAIN = "${main_domain}"
 
 [[config.domains]]
 serviceName = "chevereto"
-port = 80
+port = 8080
 host = "${main_domain}"

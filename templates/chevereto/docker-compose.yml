@@ -14,9 +14,13 @@ services:
       - CHEVERETO_MAX_POST_SIZE=2G
       - CHEVERETO_MAX_UPLOAD_SIZE=2G
     expose:
-      - 80
+      - 8080
     volumes:
       - storage:/var/www/html/images/
+    # The server runs as www-data and also listens on 443; on rootless podman unprivileged
+    # ports start at 1024, so it could not start. Docker lowers this by default.
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0
     depends_on:
       - mysql
 

@@ -13,19 +13,43 @@ docs = "https://help.ui.com/hc/en-us/articles/360012282453-Self-Hosting-a-UniFi-
 source = "https://github.com/ubiquiti"
 upstream = "Dokploy/templates@6313a2e blueprints/unifi"
 
+[variables]
+mongo_pass = "${password:32}"
+mongo_root_password = "${password:32}"
+
+[config.env]
+MONGO_AUTHSOURCE = "admin"
+MONGO_DBNAME = "unifi"
+MONGO_INITDB_ROOT_PASSWORD = "${mongo_root_password}"
+MONGO_INITDB_ROOT_USERNAME = "root"
+MONGO_PASS = "${mongo_pass}"
+MONGO_USER = "unifi"
+
+# linuxserver's init script for the official mongo image, as their documentation gives it:
+# it uses mongosh when there is one and mongo before that.
 [[config.mounts]]
 filePath = "init-mongo.sh"
 content = """
 #!/bin/bash
-mongo <<EOF
-use unifi
+
+if which mongosh > /dev/null 2>&1; then
+  mongo_init_bin='mongosh'
+else
+  mongo_init_bin='mongo'
+fi
+"${mongo_init_bin}" <<EOF
+use ${MONGO_AUTHSOURCE}
+db.auth("${MONGO_INITDB_ROOT_USERNAME}", "${MONGO_INITDB_ROOT_PASSWORD}")
 db.createUser({
-user: "unifi",
-pwd: "unifi_password",
-roles: [
-    { db: "unifi", role: "dbOwner" },
-    { db: "unifi_stat", role: "dbOwner" }
-]
+  user: "${MONGO_USER}",
+  pwd: "${MONGO_PASS}",
+  roles: [
+    "clusterMonitor",
+    { db: "${MONGO_DBNAME}", role: "dbOwner" },
+    { db: "${MONGO_DBNAME}_stat", role: "dbOwner" },
+    { db: "${MONGO_DBNAME}_audit", role: "dbOwner" },
+    { db: "${MONGO_DBNAME}_restore", role: "dbOwner" }
+  ]
 })
-EOF 
+EOF
 """

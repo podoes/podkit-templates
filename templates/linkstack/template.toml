@@ -1,6 +1,6 @@
 id = "linkstack"
 name = "LinkStack"
-description = "LinkStack is an open-source link-in-bio platform for sharing multiple links using a customizable landing page."
+description = "LinkStack is an open-source link-in-bio platform for sharing multiple links using a customizable landing page. Its installer can use the bundled database: host mysql, database linkstack, user linkstack, and the password shown once after deploy."
 category = "cms"
 tags = [
     "bio",
@@ -14,17 +14,24 @@ website = "https://linkstack.org/"
 docs = "https://docs.linkstack.org/"
 source = "https://github.com/linkstackorg/linkstack"
 upstream = "Dokploy/templates@6313a2e blueprints/linkstack"
+reveal = ["mysql_password"]
 
 [variables]
 admin_email = "${email}"
 main_domain = "${domain}"
+mysql_database = "linkstack"
+mysql_password = "${password:32}"
 mysql_root_password = "${password:32}"
+mysql_user = "linkstack"
 
 [config.env]
 HTTPS_SERVER_NAME = "${main_domain}"
 HTTP_SERVER_NAME = "${main_domain}"
 LOG_LEVEL = "info"
+MYSQL_DATABASE = "${mysql_database}"
+MYSQL_PASSWORD = "${mysql_password}"
 MYSQL_ROOT_PASSWORD = "${mysql_root_password}"
+MYSQL_USER = "${mysql_user}"
 PHP_MEMORY_LIMIT = "256M"
 SERVER_ADMIN = "${admin_email}"
 TZ = "Europe/Berlin"

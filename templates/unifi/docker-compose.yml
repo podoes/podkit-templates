@@ -7,14 +7,14 @@ services:
       - PGID=1000 # Group ID
       - TZ=Etc/UTC # Timezone
       - MONGO_HOST=unifi-db
-      - MONGO_USER=unifi
-      - MONGO_PASS=unifi_password
+      - MONGO_USER=${MONGO_USER}
+      - MONGO_PASS=${MONGO_PASS}
       - MONGO_PORT=27017
-      - MONGO_DBNAME=unifi
+      - MONGO_DBNAME=${MONGO_DBNAME}
+      - MONGO_AUTHSOURCE=${MONGO_AUTHSOURCE}
       - MEM_LIMIT=1024
       - MEM_STARTUP=1024
       - MONGO_TLS= #optional  # MongoDB TLS setting
-      - MONGO_AUTHSOURCE= #optional  # MongoDB authentication source
     volumes: # Volumes to mount in the container
       - ../files/config:/config # Map host directory to container directory
     ports:
@@ -25,12 +25,18 @@ services:
 
 
   unifi-db:
-    image: mongo:5.0
+    # UniFi supports MongoDB up to 8.0, and MongoDB does not upgrade between majors by itself.
+    image: mongo:8.0
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+      - MONGO_USER=${MONGO_USER}
+      - MONGO_PASS=${MONGO_PASS}
+      - MONGO_DBNAME=${MONGO_DBNAME}
+      - MONGO_AUTHSOURCE=${MONGO_AUTHSOURCE}
     volumes:
       - ../files/db/data:/data/db
       - ../files/init-mongo.sh:/docker-entrypoint-initdb.d/init-mongo.sh:ro
     expose:
       - 27017
     restart: unless-stopped
-
-
