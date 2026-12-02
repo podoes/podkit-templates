@@ -1,0 +1,29 @@
+id = "dokploy"
+name = "Dokploy"
+description = "Dokploy, the self-hostable PaaS, running as an app on podkit. It starts and its dashboard works, but it cannot deploy anything here: Dokploy drives Docker Swarm through the host's container engine socket, which podkit never gives an app. A podkit inside a podkit, for curiosity."
+category = "development"
+tags = ["paas", "deployment", "self-hosting", "devops"]
+version = "v0.31.7"
+logo = "logo.svg"
+website = "https://dokploy.com"
+docs = "https://docs.dokploy.com"
+source = "https://github.com/Dokploy/dokploy"
+
+[requires]
+ram_mb = 1024
+
+[variables]
+main_domain = "${domain}"
+auth_secret = "${hash:64}"
+db_password = "${password:32}"
+
+[config.env]
+BETTER_AUTH_SECRET = "${auth_secret}"
+DATABASE_URL = "postgres://dokploy:${db_password}@dokploy-postgres:5432/dokploy"
+POSTGRES_PASSWORD = "${db_password}"
+RELEASE_TAG = "latest"
+
+[[config.domains]]
+serviceName = "dokploy"
+port = 3000
+host = "${main_domain}"

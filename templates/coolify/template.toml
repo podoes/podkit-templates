@@ -1,0 +1,42 @@
+id = "coolify"
+name = "Coolify"
+description = "Coolify, the self-hostable app platform, running as an app on podkit. It starts and its dashboard works, but it cannot deploy anything here: podkit never gives an app the host's container engine, and Coolify manages servers over SSH. Use it to look around, or to manage a separate machine you add by SSH."
+category = "development"
+tags = ["paas", "deployment", "self-hosting", "devops"]
+version = "4.7.10"
+logo = "logo.svg"
+website = "https://coolify.io"
+docs = "https://coolify.io/docs"
+source = "https://github.com/coollabsio/coolify"
+reveal = ["root_password"]
+
+[requires]
+ram_mb = 1024
+
+[variables]
+main_domain = "${domain}"
+app_key = "${base64:32}"
+db_password = "${password:32}"
+redis_password = "${password:32}"
+pusher_key = "${password:32}"
+pusher_secret = "${password:32}"
+# Coolify only creates this user when the password has upper and lower case, a number and a
+# symbol (and is not in a leaked-password list, which it checks online); it skips it silently otherwise.
+root_password = "Pk9-${password:24}"
+
+[config.env]
+APP_KEY = "base64:${app_key}"
+APP_URL = "https://${main_domain}"
+DB_PASSWORD = "${db_password}"
+DB_USERNAME = "coolify"
+PUSHER_APP_KEY = "${pusher_key}"
+PUSHER_APP_SECRET = "${pusher_secret}"
+REDIS_PASSWORD = "${redis_password}"
+ROOT_USER_EMAIL = "admin@coolify.local"
+ROOT_USER_PASSWORD = "${root_password}"
+ROOT_USERNAME = "admin"
+
+[[config.domains]]
+serviceName = "coolify"
+port = 8080
+host = "${main_domain}"
