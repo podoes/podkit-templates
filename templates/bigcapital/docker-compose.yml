@@ -1,13 +1,13 @@
 services:
   webapp:
-    image: bigcapitalhq/webapp:latest
+    image: bigcapitalhq/webapp:v0.25.51
     restart: unless-stopped
     depends_on:
       - server
     expose:
       - '80'
   server:
-    image: bigcapitalhq/server:latest
+    image: bigcapitalhq/server:v0.25.51
     restart: unless-stopped
     depends_on:
       mysql:
@@ -16,6 +16,11 @@ services:
         condition: service_started
       redis:
         condition: service_started
+    # The image no longer migrates its own databases, and these commands are safe to repeat.
+    command:
+      - sh
+      - -c
+      - cd packages/server && node dist/cli.js system:migrate:latest && node dist/cli.js tenants:migrate:latest && cd /app && exec node packages/server/dist/main.js
     expose:
       - '3000'
     environment:
@@ -29,6 +34,10 @@ services:
       - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS}
       # Database
       - DB_HOST=mysql
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - QUEUE_HOST=redis
+      - QUEUE_PORT=6379
       - DB_USER=${DB_USER}
       - DB_PASSWORD=${DB_PASSWORD}
       - DB_CHARSET=${DB_CHARSET}
@@ -37,7 +46,7 @@ services:
       # Tenants databases
       - TENANT_DB_NAME_PERFIX=${TENANT_DB_NAME_PERFIX}
       # Authentication
-      - JWT_SECRET=${JWT_SECRET}
+      - APP_JWT_SECRET=${APP_JWT_SECRET}
       # MongoDB
       - MONGODB_DATABASE_URL=mongodb://mongo/bigcapital
       # Application

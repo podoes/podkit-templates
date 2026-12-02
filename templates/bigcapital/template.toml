@@ -10,7 +10,7 @@ tags = [
     "erp",
     "business",
 ]
-version = "latest"
+version = "0.25.51"
 logo = "logo.svg"
 website = "https://bigcapital.app/"
 docs = "https://github.com/bigcapitalhq/bigcapital"
@@ -80,7 +80,7 @@ EXCHANGE_RATE_SERVICE = "${exchange_rate_service}"
 GOTENBERG_DOCS_URL = "${gotenberg_docs_url}"
 GOTENBERG_URL = "${gotenberg_url}"
 HOSTED_ON_BIGCAPITAL_CLOUD = "${hosted_on_bigcapital_cloud}"
-JWT_SECRET = "${jwt_secret}"
+APP_JWT_SECRET = "${jwt_secret}"
 LEMONSQUEEZY_API_KEY = "${lemonsqueezy_api_key}"
 LEMONSQUEEZY_STORE_ID = "${lemonsqueezy_store_id}"
 LEMONSQUEEZY_WEBHOOK_SECRET = "${lemonsqueezy_webhook_secret}"

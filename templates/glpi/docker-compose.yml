@@ -2,6 +2,11 @@ services:
   glpi-mysql:
     image: mysql:26.10.0
     restart: always
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
     volumes:
       - glpi-mysql-data:/var/lib/mysql
 
@@ -15,6 +20,9 @@ services:
       - glpi-www-data:/var/www/html/glpi
     environment:
       - TIMEZONE=Europe/Brussels
+      # The image downloads GLPI when it starts and takes the latest release unless told which;
+      # that is GLPI 12 now, which needs PHP 8.3, and this image has PHP 8.1.
+      - VERSION_GLPI=10.0.16
 
 
 volumes:
