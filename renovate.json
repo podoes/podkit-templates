@@ -5,7 +5,7 @@
   ],
   "packageRules": [
     {
-      "description": "UniFi's init-mongo.sh calls the legacy mongo shell, which mongo 6.0 and later images do not ship; mongo 5.0 is the newest that has it.",
+      "description": "UniFi supports MongoDB up to 8.0 and MongoDB does not upgrade between major versions by itself, so the version is moved by hand.",
       "matchFileNames": [
         "templates/unifi/**"
       ],
