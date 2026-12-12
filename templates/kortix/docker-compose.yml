@@ -97,7 +97,7 @@ services:
       start_period: 120s
     mem_limit: 256m
   rest:
-    image: postgrest/postgrest:v14.12@sha256:54000f24847d01a2c2302e0041cf0618b875c57fb48507d743cfa9aaa50bf43c
+    image: postgrest/postgrest:v16.8@sha256:ffef8afee67c1496cf617f21720073295ea5cf8809e8b9b9c1adbb58853f68fe
     restart: unless-stopped
     command:
     - postgrest
