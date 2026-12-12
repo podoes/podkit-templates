@@ -17,7 +17,7 @@ services:
         condition: service_healthy
 
   dokploy-postgres:
-    image: postgres:16
+    image: postgres:19
     restart: unless-stopped
     environment:
       - POSTGRES_USER=dokploy
