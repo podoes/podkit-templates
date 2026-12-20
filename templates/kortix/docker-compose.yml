@@ -27,7 +27,7 @@ services:
       start_period: 30s
     mem_limit: 1280m
   auth:
-    image: supabase/gotrue:v2.189.0@sha256:385184459f57569c54c25209f51f3b2be99ddd7c4ce9e3555b5d3eea8447b7cf
+    image: supabase/gotrue:v2.200.0@sha256:d802683e59043f37d2e08be01cdbdc496f0003d971b0baff6963060180cc601e
     restart: unless-stopped
     entrypoint:
     - /bin/sh
