@@ -129,7 +129,7 @@ services:
       start_period: 20s
     mem_limit: 256m
   storage:
-    image: supabase/storage-api:v1.60.4@sha256:c8eb9858eafec891a97c27125470aaad54703c3f4eb4d55ca7f1bf6c6411febf
+    image: supabase/storage-api:v1.112.18@sha256:b2c6cd7de8f65c5d52db3d47176453046f697f45089766259f417a289b833b99
     restart: unless-stopped
     entrypoint:
     - /bin/sh
