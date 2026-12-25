@@ -26,7 +26,7 @@ services:
       YOUTUBE_CIPHER_PASSWORD: ${YOUTUBE_CIPHER_PASSWORD}
 
   yt-cipher:
-    image: ghcr.io/kikkia/yt-cipher:master@sha256:4c5ec381ff57336cfc24822d2b526a5ad7cd0171f61065a1bbc87bb736842449
+    image: ghcr.io/kikkia/yt-cipher:master@sha256:8e6bcbc043d948fb6da0c096de7d2497010928d70d2ae603fce3adb40e736c28
     restart: unless-stopped
     environment:
       OVERRIDE_PLAYER_VARIANT: IAS
